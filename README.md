@@ -45,3 +45,8 @@ after against its own normal, and gives your team one prioritised list: what nee
 what can wait, and what can be left alone.
 
 Joomla 4.1+ / 5.x · PHP 8.1+ · GPL-2.0-or-later.
+
+## Read more
+
+- [Joomla scheduled tasks not running: the lazy scheduler and the quiet night](https://www.ark-manager.com/joomla-scheduled-tasks-not-running/)
+- [Free site failure alerts for every platform](https://www.ark-manager.com/free-site-failure-alerts/)
