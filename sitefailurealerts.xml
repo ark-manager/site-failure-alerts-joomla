@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension type="plugin" group="system" method="upgrade">
+    <name>plg_system_sitefailurealerts</name>
+    <author>Agency Resource Keeper</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 Agency Resource Keeper</copyright>
+    <license>GNU General Public License version 2 or later</license>
+    <authorEmail>support@ark-manager.com</authorEmail>
+    <authorUrl>https://www.ark-manager.com/</authorUrl>
+    <version>0.1.0</version>
+    <description>PLG_SYSTEM_SITEFAILUREALERTS_XML_DESCRIPTION</description>
+    <namespace path="src">AgencyResourceKeeper\Plugin\System\SiteFailureAlerts</namespace>
+    <files>
+        <folder plugin="sitefailurealerts">services</folder>
+        <folder>src</folder>
+        <folder>sql</folder>
+    </files>
+    <languages>
+        <language tag="en-GB">language/en-GB/plg_system_sitefailurealerts.ini</language>
+        <language tag="en-GB">language/en-GB/plg_system_sitefailurealerts.sys.ini</language>
+    </languages>
+    <install>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/install.mysql.sql</file>
+            <file driver="postgresql" charset="utf8">sql/install.postgresql.sql</file>
+        </sql>
+    </install>
+    <uninstall>
+        <sql>
+            <file driver="mysql" charset="utf8">sql/uninstall.sql</file>
+            <file driver="postgresql" charset="utf8">sql/uninstall.sql</file>
+        </sql>
+    </uninstall>
+    <config>
+        <fields name="params">
+            <fieldset name="basic">
+                <field name="recipients" type="text" label="PLG_SYSTEM_SITEFAILUREALERTS_RECIPIENTS" description="PLG_SYSTEM_SITEFAILUREALERTS_RECIPIENTS_DESC" default="" />
+                <field name="check_scheduler" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_SCHEDULER" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="overdue_minutes" type="number" min="15" max="10080" label="PLG_SYSTEM_SITEFAILUREALERTS_OVERDUE_MINUTES" default="120" showon="check_scheduler:1" />
+                <field name="check_orders" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_ORDERS" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="orders_hours" type="number" min="1" max="720" label="PLG_SYSTEM_SITEFAILUREALERTS_ORDERS_HOURS" default="24" showon="check_orders:1" />
+                <field name="check_stuck" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_STUCK" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="stuck_days" type="number" min="1" max="60" label="PLG_SYSTEM_SITEFAILUREALERTS_STUCK_DAYS" default="3" showon="check_stuck:1" />
+                <field name="check_forms" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_FORMS" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="forms_hours" type="number" min="1" max="2160" label="PLG_SYSTEM_SITEFAILUREALERTS_FORMS_HOURS" default="72" showon="check_forms:1" />
+                <field name="check_mail" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_MAIL" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="check_home" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_HOME" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+                <field name="home_url" type="url" label="PLG_SYSTEM_SITEFAILUREALERTS_HOME_URL" default="" showon="check_home:1" />
+                <field name="check_admin" type="radio" layout="joomla.form.field.radio.switcher" label="PLG_SYSTEM_SITEFAILUREALERTS_CHECK_ADMIN" default="1"><option value="0">JNO</option><option value="1">JYES</option></field>
+            </fieldset>
+        </fields>
+    </config>
+</extension>
