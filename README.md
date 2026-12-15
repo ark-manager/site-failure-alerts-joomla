@@ -48,5 +48,6 @@ Joomla 4.1+ / 5.x · PHP 8.1+ · GPL-2.0-or-later.
 
 ## Read more
 
+- [Why we built it: thirty years of deciding what to fix first](https://www.ark-manager.com/why-we-built-it/)
 - [Joomla scheduled tasks not running: the lazy scheduler and the quiet night](https://www.ark-manager.com/joomla-scheduled-tasks-not-running/)
 - [Free site failure alerts for every platform](https://www.ark-manager.com/free-site-failure-alerts/)
